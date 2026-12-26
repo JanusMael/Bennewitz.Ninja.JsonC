@@ -210,11 +210,35 @@ On 2026-11-16, on the maintainer's word, from the Templates session.
 Build with warnings as errors, 84 of 84 tests, pack, `assert-packages`, and `check`, which conforms,
 as CI runs them. The package does not change.
 
+## CodeQuality `2026.4.1224`, and transitive pinning off
+
+On 2026-12-26, on the maintainer's word, after Inspections announced `2026.4.1224` on 2026-12-24.
+It is not a sync: the last one is still to Templates `2026.4.1114`.
+
+- `Bennewitz.Ninja.CodeQuality` `2026.4.1113` to `2026.4.1224`, past the template's `2026.4.1212`.
+  It reports nothing new; the two `BNCQ1002` suppressions on `JsoncEditor.SetValue` and
+  `SetValueEdits` stand as they were. A canary that clamped a parsed `double`, and moved a stream to
+  its end after making the `StreamWriter` over it, failed the build on `BNCQ1016` and `BNCQ1017`, so
+  the new rules ran here. The canary is gone.
+- `CentralPackageTransitivePinningEnabled` is off, with the template's comment and its `AGENTS.md`
+  invariant, as
+  [Bennewitz.Ninja.Templates#153](https://github.com/JanusMael/Bennewitz.Ninja.Templates/pull/153)
+  made it in `bbpkg` on 2026-12-24. With it on, `dotnet pack` lists every pinned package that a
+  project reaches only through another as a dependency of the package. Every one of the five pins
+  is referenced directly, so none moves, and the packed nuspec still declares no dependency.
+
+Build with warnings as errors, 84 of 84 tests, pack, `assert-packages`, and `check --offline`, which
+conforms. The package does not change.
+
 ## Resume here
 
 Nothing is pending here. ClaudeForge consumes JsonC from nuget.org alone, pinned at `2026.4.1031`
 (its `JsonCVersion`, read on 2026-11-10). A public API change is told to ClaudeForge before it
 ships, per `AGENTS.md`.
+
+The last sync is to Templates `2026.4.1114`. CodeQuality has since moved past the template on its
+own, so a sync keeps `2026.4.1224` or a later one rather than the template's lower pin, and keeps
+transitive pinning off.
 
 A change to JsonC ships in a version of its own. The release runbook is
 [`docs/publishing.md`](docs/publishing.md).
