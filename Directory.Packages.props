@@ -1,7 +1,12 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <!-- ⛔ Off, because this repository publishes packages. With it on, `dotnet pack` lists every
+         package pinned here that a project only reaches through another as a dependency of its own,
+         and a published version's dependencies can never be corrected. A version below therefore
+         applies only to a project that references the package: to raise one that arrives through
+         another package, reference it in the project that needs it. -->
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
   <ItemGroup Label="Versioning">
@@ -14,7 +19,7 @@
     <PackageVersion Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" />
     <!-- Bennewitz.Ninja.CodeQuality, every rule at its default; Directory.Build.props says why. A
          move here can bring new rules, so a raise is built before it lands. -->
-    <PackageVersion Include="Bennewitz.Ninja.CodeQuality" Version="2026.4.1113" />
+    <PackageVersion Include="Bennewitz.Ninja.CodeQuality" Version="2026.4.1224" />
   </ItemGroup>
 
   <ItemGroup Label="Testing">
